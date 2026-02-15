@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployement
+metadata:
+  name: fastapi-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fastapi
+  template:
+    metadata:
+      labels:
+        app: fastapi
+    spec:
+      containers:
+        - name: fastapi-container
+          image: vslick/fastapi-helloworld:latest
+          ports:
+            - containerPort: 8000
+
